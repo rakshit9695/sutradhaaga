@@ -8,7 +8,8 @@ export const site = {
     "To preserve and reimagine India's rich weaving traditions by creating authentic, high-quality, and unique designs that honour the discerning tastes of traditional connoisseurs while inspiring the curiosity of younger generations.",
   shortDescription:
     "An atelier of handwoven Banarasi silks. Each piece is a story — a weaver, a region, a motif with meaning. Acquired by private viewing.",
-  url: "https://sutradhaga.com",
+  // Override per environment (e.g. a vercel.app preview) via NEXT_PUBLIC_SITE_URL.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sutradhaga.com",
 
   contact: {
     person: "Rachana Mishra",

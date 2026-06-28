@@ -75,10 +75,38 @@ expects `{ ok: true }`. A honeypot field guards against basic spam.
 
 ## Deploy (Vercel)
 
-Push the repo and import it on Vercel (root = `website/`). The app is
-Vercel-native; piece and journal pages are statically generated, the enquiry
-API runs as a serverless function. Set the production domain and, when ready,
-add your email/CRM credentials as environment variables for the enquiry route.
+The app lives in this `website/` subdirectory, so the Vercel project's **Root
+Directory must be `website`**. Everything else (build command, output) is
+auto-detected for Next.js — no `vercel.json` needed.
+
+### Option A — CLI (manual, from this folder)
+
+```bash
+cd website
+npx vercel login         # first time only
+npx vercel link          # create/link the project (run from website/)
+npx vercel               # preview deploy → prints a preview URL
+npx vercel --prod        # production deploy
+```
+
+Because you run these from `website/`, that folder is treated as the root —
+no Root Directory setting required.
+
+### Option B — Git integration (recommended, auto-deploys)
+
+1. vercel.com → **Add New → Project** → import `rakshit9695/sutradhaaga`.
+2. Set **Root Directory = `website`** (the one critical setting).
+3. Framework preset: **Next.js** (auto). Click **Deploy**.
+4. Pushes to `main` ship to production; pull requests get preview URLs.
+
+### Environment variables (optional)
+
+None are required to deploy. See `.env.example`:
+- `NEXT_PUBLIC_SITE_URL` — canonical URL for metadata/OG/sitemap.
+- `RESEND_API_KEY` / `ENQUIRY_TO_EMAIL` — for when you wire the enquiry email.
+
+Piece and journal pages are statically generated; the enquiry endpoint runs as
+a serverless function (its logs appear in the Vercel dashboard).
 
 ## Accessibility & performance
 
