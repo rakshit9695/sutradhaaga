@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+/* ============================================================
+   SUTRADHAGA — design tokens
+   "The Thread Remembers": two registers — Vault (warm near-black,
+   gold-lit) and Atelier (raw-silk parchment, indigo ink).
+   Colour lives in the cloth; copper is a precise accent only.
+   ============================================================ */
+
+@theme {
+  /* — Vault (dark) — */
+  --color-ink: #14110d;
+  --color-ink-2: #1b1712;
+  --color-ink-3: #241e17;
+  --color-ink-deep: #0c0a07;
+
+  /* — Atelier (light) — */
+  --color-parchment: #f2e9d7;
+  --color-parchment-2: #eaddc4;
+  --color-parchment-3: #e3d3b4;
+
+  /* — Metal & accents — */
+  --color-zari: #c3a24c;
+  --color-zari-light: #e7cf87;
+  --color-zari-deep: #9a7c33;
+  --color-copper: #c0602d;
+  --color-copper-light: #d97c43;
+  --color-indigo: #20305a;
+  --color-indigo-deep: #16213d;
+
+  /* — Text — */
+  --color-cream: #ece2cf;
+  --color-cream-muted: #b3a48b;
+  --color-cream-faint: #6f6553;
+  --color-ink-text: #1a1610;
+  --color-ink-muted: #6a5c46;
+
+  /* — Type families (wired to next/font variables) — */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-deva: var(--font-tiro), serif;
+
+  /* — Motion — */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-shimmer: shimmer 6s linear infinite;
+  --animate-drift: drift 22s ease-in-out infinite;
+
+  /* — Editorial rhythm — */
+  --spacing-section: 7rem;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-2%, 1.5%, 0) scale(1.05); }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Lenis smooth-scroll base (smoothness driven by JS; degrades cleanly) */
+  html.lenis,
+  html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: clip; }
+  html:not(.lenis) { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga", "calt";
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-copper) 80%, black);
+    color: var(--color-parchment);
+  }
+
+  /* Focus — visible, on-brand, never removed */
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-copper-light);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 380;
+    letter-spacing: -0.01em;
+  }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-ink-deep); }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--color-zari) 35%, var(--color-ink));
+    border-radius: 99px;
+  }
+}
+
+/* ============================================================
+   Signature utilities
+   ============================================================ */
+
+/* Woven gold — used sparingly on display words */
+@utility zari-text {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-zari-deep) 0%,
+    var(--color-zari-light) 28%,
+    #fff6df 42%,
+    var(--color-zari-light) 56%,
+    var(--color-zari) 78%,
+    var(--color-zari-deep) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility zari-text-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-zari-deep) 0%,
+    var(--color-zari-light) 28%,
+    #fff6df 42%,
+    var(--color-zari-light) 56%,
+    var(--color-zari) 78%,
+    var(--color-zari-deep) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shimmer);
+}
+
+/* Hairline rules */
+@utility rule-gold {
+  border-color: color-mix(in oklab, var(--color-zari) 40%, transparent);
+}
+
+/* Tracked eyebrow label */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+/* Atelier register — light section on parchment */
+@utility atelier {
+  background-color: var(--color-parchment);
+  color: var(--color-ink-text);
+}
+
+/* Fine top-light grain/vignette for vault sections */
+@utility vault-veil {
+  background:
+    radial-gradient(120% 80% at 50% -10%, color-mix(in oklab, var(--color-zari) 8%, transparent), transparent 60%),
+    radial-gradient(100% 60% at 50% 120%, var(--color-ink-deep), transparent 70%);
+}
+
+/* MDX / long-form prose styling (Atelier) */
+.prose-atelier {
+  font-family: var(--font-serif);
+  color: color-mix(in oklab, var(--color-ink-text) 92%, transparent);
+  font-size: 1.125rem;
+  line-height: 1.85;
+}
+.prose-atelier > * + * { margin-top: 1.4em; }
+.prose-atelier h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-top: 2.4em;
+  line-height: 1.1;
+}
+.prose-atelier h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin-top: 1.8em;
+}
+.prose-atelier a {
+  color: var(--color-copper);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.prose-atelier blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--color-indigo);
+  border-left: 2px solid var(--color-copper);
+  padding-left: 1.4rem;
+  margin: 2em 0;
+}
+.prose-atelier em { font-style: italic; }
+.prose-atelier strong { font-weight: 600; }
+
+/* Editorial drop cap on the opening paragraph of a journal article */
+.prose-article > p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 3.6em;
+  line-height: 0.74;
+  padding-right: 0.09em;
+  margin-top: 0.06em;
+  font-weight: 400;
+  color: var(--color-copper);
+}
+
+/* Image plate: a quiet vignette that focuses the weave and settles busy
+   backgrounds in the source photography. */
+@utility plate-veil {
+  background:
+    radial-gradient(115% 90% at 50% 0%, rgba(20, 17, 13, 0.28), transparent 52%),
+    radial-gradient(140% 120% at 50% 118%, rgba(12, 10, 7, 0.5), transparent 60%),
+    linear-gradient(0deg, rgba(12, 10, 7, 0.12), rgba(12, 10, 7, 0));
+  box-shadow: inset 0 0 70px 8px rgba(12, 10, 7, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
